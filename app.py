@@ -6,7 +6,6 @@ app = Flask(__name__)
 @app.route("/")
 def home():
     return """
-    <h1>Trinitech DevOps CI/CD Pipeline</h1>
 
 <!DOCTYPE html>
 <html lang="en">
