@@ -1,10 +1,19 @@
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+
+@app.route("/")
+def home():
+    return """
+    <h1>Trinitech DevOps CI/CD Pipeline</h1>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trinitech Residential Care | Group Home</title>
+    <title>Ezutech Residential Care | Group Home</title>
 
     <style>
         * {
@@ -183,7 +192,7 @@
 <body>
 
 <header>
-    <h1>Trinitech Residential Care</h1>
+    <h1>Ezutech Residential Care</h1>
 
     <nav>
         <a href="#home">Home</a>
@@ -209,7 +218,7 @@
     <h2>About Our Group Home</h2>
 
     <p>
-        At Trinitech Residential Care, we believe everyone
+        At Ezutech Residential Care, we believe everyone
         deserves a safe, comfortable, and supportive place
         to call home. Our mission is to provide personalized
         care while promoting independence, dignity,
@@ -299,7 +308,7 @@
 </section>
 
 <footer>
-    <p>&copy; 2026 Trinitech Residential Care.
+    <p>&copy; 2026 Ezutech Residential Care.
        All Rights Reserved.</p>
     <p>Maryland, USA</p>
 </footer>
@@ -307,3 +316,22 @@
 </body>
 </html>
 
+    <p>Application Status: Running</p>
+    <p>Version: 1.3</p>
+    """
+
+
+@app.route("/health")
+def health():
+    return jsonify(
+        application="trinitech-devops-app",
+        status="healthy",
+        version="1.3"
+    ), 200
+
+
+if __name__ == "__main__":
+    app.run(
+        host="0.0.0.0",
+        port=8080
+    )
